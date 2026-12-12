@@ -24,6 +24,30 @@
           "value": "这项提问考察论文所涉的每个剩余类环中，相邻大小的独立集计数是否始终满足同一个系数不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "Prime power moduli give the empty graph and coefficient sequence one followed by zeros. The empty set always contributes to the constant coefficient, and all entries beyond the degree are zero.",
+        "correspondence": {
+          "conclusion": "For each allowed modulus and each positive coefficient index, the square of the middle coefficient is at least the product of its neighbors, with coefficients beyond the degree set to zero.",
+          "correspondence": "The cardinal of the filtered fixed-size powerset gives the coefficient at that size. The three positions in the Lean comparison start at a natural index whose successor is the middle positive index in the prose.",
+          "definitions": "The independence polynomial counts all independent vertex sets, including the empty set. The Lean vertex and pair filters express membership and nonadjacency for the induced comaximal graph by divisibility by the distinct primes of the modulus.",
+          "hypotheses": "The universal modulus ranges over integers at least two, so the residue class ring is finite and has distinct zero and one. The at least two distinct prime factors condition belongs to the weighted type expansion. Prime powers remain in the coefficient proposition.",
+          "reviewer": "site-review-XUnTJR94pa7XW0FdhT3Us0x8EIxbOSimfICCpSIWG_o",
+          "scope": "The credited original author is Elham Mehdi-Nezhad. This target addresses the first polynomial and one property explicitly requested in her Problem Seven point Three. The other polynomial properties and the other numbered problems remain separate.",
+          "source_statement": "Problem Seven point Three asks for the log-concavity, unimodality and zeros of the residue class graph polynomials from Theorem Five point Five. This entry states the coefficient log-concavity question for the independence polynomial named first there."
+        },
+        "dependencies": "The introduction and Lemma Two point One give the graph and maximal ideal criterion. Corollary Five point Four and Theorem Five point Five give the weight and expansion. The Lean proposition uses finite subsets and natural prime divisibility from Mathlib.",
+        "domains": "The modulus and coefficient indices use natural numbers. The finite set of residues uses canonical representatives from zero through one less than the modulus, and every subset count is a natural number.",
+        "evidence": {
+          "audit_sha256": "323c1cdb98303bc7ccfd75d1529443b689dca4c8f6d42e4ad90ae2f6f3b2a51f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9e198fcad4cd8a754d8eb0970e3a33a500d74665979a241c23c3d6fec51fd764"
+        },
+        "nonvacuity": "For modulus six the residues represented by two, three and four are vertices. The residues represented by two and four form an independent pair, so the comparison centered at degree one can involve three positive coefficients.",
+        "preparer": "site-publication-a01b30c4414a95a0996fea0da04ba4c3f6fcf327",
+        "reviewer": "site-review-XUnTJR94pa7XW0FdhT3Us0x8EIxbOSimfICCpSIWG_o",
+        "source_sha256": "60642c292d3a3b38cb8d51dccb006c8d5d86bf750b780d648d505f7419afd761",
+        "target_digest": "5767c2f18605f656f49d176330a9e99e3a51e7861262257d5fcd01adf395ab6a"
+      },
       "source": {
         "authors": [
           "Elham Mehdi-Nezhad"
@@ -34,7 +58,7 @@
         "revision": "a01b30c4414a95a0996fea0da04ba4c3f6fcf327",
         "sha256": "60642c292d3a3b38cb8d51dccb006c8d5d86bf750b780d648d505f7419afd761"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5767c2f18605f656f49d176330a9e99e3a51e7861262257d5fcd01adf395ab6a"
     }
   }
