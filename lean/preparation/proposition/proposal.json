@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 2$, let $G_n=\\mathcal{G}(\\mathbb{Z}/n\\mathbb{Z})$",
+      "id": "modulus-and-residue-ring",
+      "lean_fragment": "  exact ∀ n : ℕ, 2 ≤ n →\n    let isVertex : Fin n → Prop := fun r =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph $G_n$ has as vertices the nonunits outside the Jacobson radical.",
+      "id": "vertex-predicate",
+      "lean_fragment": "    let isVertex : Fin n → Prop := fun r =>\n      (∃ p : ℕ, Nat.Prime p ∧ p ∣ n ∧ p ∣ r.val) ∧\n      (∃ p : ℕ, Nat.Prime p ∧ p ∣ n ∧ ¬ (p ∣ r.val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two distinct vertices $u,v$ are adjacent when their principal ideals generate the whole ring.",
+      "id": "independence-pair-test",
+      "lean_fragment": "        (∀ r ∈ S, isVertex r) ∧\n        (∀ r ∈ S, ∀ s ∈ S, r ≠ s →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficient $a_{n,j}$ counts the independent vertex sets of size $j$, including the empty set in degree zero.",
+      "id": "coefficients-by-size",
+      "lean_fragment": "    let a : ℕ → ℕ := fun j =>\n      (((Finset.univ : Finset (Fin n)).powersetCard j).filter fun S =>\n        (∀ r ∈ S, isVertex r) ∧\n        (∀ r ∈ S, ∀ s ∈ S, r ≠ s →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $n=\\prod_{i=1}^{k}p_i^{t_i}$ with distinct primes $p_i$ and positive exponents $t_i$. For $k\\ge 2$, let $\\mathcal P_k$ be the set of nonempty proper subsets of $[k]=\\{1,\\ldots,k\\}$. The type of a residue is the set of indices $i$ for which $p_i$ divides it. A type $A\\in\\mathcal P_k$ has size\n$$\nw_n(A)=\\frac{n}{\\prod_{i=1}^{k}p_i}\\prod_{i\\notin A}(p_i-1).\n$$\nThe independence polynomial in Theorem 5.5 is\n$$\nI(G_n;x)=\\sum_{\\substack{\\mathcal F\\subseteq\\mathcal P_k\\\\\\forall A,B\\in\\mathcal F,\\ A\\cap B\\ne\\varnothing}}\n\\ \\prod_{A\\in\\mathcal F}\\bigl((1+x)^{w_n(A)}-1\\bigr).\n$$\nAn intersecting family has pairwise intersecting members. The empty family contributes one. If $k=1$, the graph has no vertices and $I(G_n;x)=1$.",
+      "id": "type-expansion-and-prime-powers",
+      "lean_fragment": "    let isVertex : Fin n → Prop := fun r =>\n      (∃ p : ℕ, Nat.Prime p ∧ p ∣ n ∧ p ∣ r.val) ∧\n      (∃ p : ℕ, Nat.Prime p ∧ p ∣ n ∧ ¬ (p ∣ r.val))\n    let a : ℕ → ℕ := fun j =>\n      (((Finset.univ : Finset (Fin n)).powersetCard j).filter fun S =>\n        (∀ r ∈ S, isVertex r) ∧\n        (∀ r ∈ S, ∀ s ∈ S, r ≠ s →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is this polynomial log-concave for every such $n$? Equivalently, does\n$$\na_{n,j}^{\\,2}\\ge a_{n,j-1}a_{n,j+1}\n$$\nhold for all $n\\ge 2$ and $j\\ge 1$, with coefficients above the degree taken to be zero?",
+      "id": "universal-log-concavity",
+      "lean_fragment": "          ∃ p : ℕ, Nat.Prime p ∧ p ∣ n ∧ p ∣ r.val ∧ p ∣ s.val)).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a01b30c4414a95a0996fea0da04ba4c3f6fcf327",
+  "reading": {
+    "en": {
+      "contribution": "This registration states the coefficient log-concavity part of Problem Seven point Three as a universal proposition. It defines the coefficients by counting independent sets of each size and includes the empty graph at prime power moduli.",
+      "credit": "Elham Mehdi-Nezhad posed Problem Seven point Three in the first arXiv version of her 2026 paper. Her Corollary Five point Four computes the type sizes, and her Theorem Five point Five establishes the independence polynomial expansion.",
+      "motivation": "The independence polynomial records how many independent vertex sets occur at each size. Comparing consecutive counts asks whether a uniform coefficient inequality holds across the comaximal graphs of all nonzero residue class rings.",
+      "statement": "For each integer $n\\ge 2$, let $G_n=\\mathcal{G}(\\mathbb{Z}/n\\mathbb{Z})$, and write its independence polynomial as $I(G_n;x)=\\sum_{j\\ge 0}a_{n,j}x^j$. Is this polynomial log-concave for every such $n$? Equivalently, does\n$$\na_{n,j}^{\\,2}\\ge a_{n,j-1}a_{n,j+1}\n$$\nhold for all $n\\ge 2$ and $j\\ge 1$, with coefficients above the degree taken to be zero?",
+      "title": "Log-concavity of independence polynomials of comaximal graphs of residue class rings"
+    },
+    "zh": {
+      "contribution": "本条目将第七节第三题中独立多项式的系数对数凹性写成全称命题。系数按独立集的大小计数，取素数幂为模数时也纳入空图。",
+      "credit": "Elham Mehdi-Nezhad 在其二〇二六年论文的 arXiv 第一版提出第七节第三题。她在推论五点四求出各型的大小，并在定理五点五建立独立多项式的展开式。",
+      "motivation": "独立多项式按大小记录图中独立顶点集的个数。比较相邻三个大小的计数，可以考察所有非零剩余类环的共极大图是否都满足同一个系数不等式。",
+      "statement": "对每个整数 $n\\ge 2$，令 $G_n=\\mathcal{G}(\\mathbb{Z}/n\\mathbb{Z})$，并将其独立多项式写成 $I(G_n;x)=\\sum_{j\\ge 0}a_{n,j}x^j$。对每个这样的 $n$，该多项式是否都对数凹？换言之，是否对所有 $n\\ge 2$ 和 $j\\ge 1$ 都有\n$$\na_{n,j}^{\\,2}\\ge a_{n,j-1}a_{n,j+1}?\n$$\n超过多项式次数的系数取零。",
+      "title": "剩余类环共极大图的独立多项式是否对数凹"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-033152-E47C-MehdiNezhadComaximalIndependencePolynomialLogConcavity",
+  "review_scope": {
+    "boundary_cases": "Prime power moduli give the empty graph and coefficient sequence one followed by zeros. The empty set always contributes to the constant coefficient, and all entries beyond the degree are zero.",
+    "correspondence": {
+      "conclusion": "For each allowed modulus and each positive coefficient index, the square of the middle coefficient is at least the product of its neighbors, with coefficients beyond the degree set to zero.",
+      "correspondence": "The cardinal of the filtered fixed-size powerset gives the coefficient at that size. The three positions in the Lean comparison start at a natural index whose successor is the middle positive index in the prose.",
+      "definitions": "The independence polynomial counts all independent vertex sets, including the empty set. The Lean vertex and pair filters express membership and nonadjacency for the induced comaximal graph by divisibility by the distinct primes of the modulus.",
+      "hypotheses": "The universal modulus ranges over integers at least two, so the residue class ring is finite and has distinct zero and one. The at least two distinct prime factors condition belongs to the weighted type expansion. Prime powers remain in the coefficient proposition.",
+      "reviewer": "site-review-XUnTJR94pa7XW0FdhT3Us0x8EIxbOSimfICCpSIWG_o",
+      "scope": "The credited original author is Elham Mehdi-Nezhad. This target addresses the first polynomial and one property explicitly requested in her Problem Seven point Three. The other polynomial properties and the other numbered problems remain separate.",
+      "source_statement": "Problem Seven point Three asks for the log-concavity, unimodality and zeros of the residue class graph polynomials from Theorem Five point Five. This entry states the coefficient log-concavity question for the independence polynomial named first there."
+    },
+    "dependencies": "The introduction and Lemma Two point One give the graph and maximal ideal criterion. Corollary Five point Four and Theorem Five point Five give the weight and expansion. The Lean proposition uses finite subsets and natural prime divisibility from Mathlib.",
+    "domains": "The modulus and coefficient indices use natural numbers. The finite set of residues uses canonical representatives from zero through one less than the modulus, and every subset count is a natural number.",
+    "nonvacuity": "For modulus six the residues represented by two, three and four are vertices. The residues represented by two and four form an independent pair, so the comparison centered at degree one can involve three positive coefficients.",
+    "preparer": "site-publication-a01b30c4414a95a0996fea0da04ba4c3f6fcf327",
+    "reviewer": "site-review-XUnTJR94pa7XW0FdhT3Us0x8EIxbOSimfICCpSIWG_o",
+    "source_sha256": "60642c292d3a3b38cb8d51dccb006c8d5d86bf750b780d648d505f7419afd761",
+    "target_digest": "5767c2f18605f656f49d176330a9e99e3a51e7861262257d5fcd01adf395ab6a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Elham Mehdi-Nezhad"
+    ],
+    "locator": "Problem Seven point Three, the log-concavity of the coefficients of the independence polynomial in Theorem Five point Five.",
+    "path": "README.md",
+    "prior_credit": "Elham Mehdi-Nezhad posed the problem and proved the independence polynomial formula for the weighted type graph. The residue class sizes are given in her Corollary Five point Four.",
+    "revision": "a01b30c4414a95a0996fea0da04ba4c3f6fcf327",
+    "sha256": "60642c292d3a3b38cb8d51dccb006c8d5d86bf750b780d648d505f7419afd761"
+  },
+  "source_digest": "60642c292d3a3b38cb8d51dccb006c8d5d86bf750b780d648d505f7419afd761",
+  "sources": {
+    "README.md": {
+      "sha256": "60642c292d3a3b38cb8d51dccb006c8d5d86bf750b780d648d505f7419afd761"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ n : ℕ, 2 ≤ n →\n    let isVertex : Fin n → Prop := fun r =>\n      (∃ p : ℕ, Nat.Prime p ∧ p ∣ n ∧ p ∣ r.val) ∧\n      (∃ p : ℕ, Nat.Prime p ∧ p ∣ n ∧ ¬ (p ∣ r.val))\n    let a : ℕ → ℕ := fun j =>\n      (((Finset.univ : Finset (Fin n)).powersetCard j).filter fun S =>\n        (∀ r ∈ S, isVertex r) ∧\n        (∀ r ∈ S, ∀ s ∈ S, r ≠ s →\n          ∃ p : ℕ, Nat.Prime p ∧ p ∣ n ∧ p ∣ r.val ∧ p ∣ s.val)).card\n    ∀ j : ℕ, a j * a (j + 2) ≤ a (j + 1) * a (j + 1)\n",
+    "state": "preparing",
+    "target_digest": "5767c2f18605f656f49d176330a9e99e3a51e7861262257d5fcd01adf395ab6a"
+  },
+  "target_id": "proposition"
+}

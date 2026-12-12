@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest modulus two is included. Modulus one gives the zero ring, and modulus zero is outside the finite residue class family.",
+      "clause": "modulus-and-residue-ring",
+      "conclusion": "For each modulus in the source domain the inner proposition concerns the induced comaximal graph of precisely that quotient ring.",
+      "definitions": "The natural bound and the type of canonical representatives select the residues of the corresponding quotient of the integers.",
+      "dependencies": "The opening convention of the paper and the residue class specialization in Section Five identify the ring family.",
+      "hypotheses": "The lower bound on the modulus implements the introduction's convention that zero and one in the ring are distinct.",
+      "nonvacuity": "The domain contains prime powers and composite moduli with several prime divisors, including modulus six.",
+      "quantifiers": "Every allowed integer modulus is quantified separately, with no restriction on the number of its distinct prime divisors.",
+      "scope_and_credit": "Problem Seven point Three supplies the universal modulus wording in Elham Mehdi-Nezhad's own paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero residue is divisible by all the relevant primes and fails the second test. A unit fails the first test.",
+      "clause": "vertex-predicate",
+      "conclusion": "The conjunction selects exactly the nonunits outside the Jacobson radical, which are the vertices in the frozen manuscript.",
+      "definitions": "A representative is a nonunit if some prime divisor of the modulus divides it. It is outside the radical if another prime divisor misses it.",
+      "dependencies": "The Jacobson radical is the intersection of the maximal ideals, and the maximal ideals here correspond to distinct prime divisors.",
+      "hypotheses": "Primality and divisibility of the modulus restrict both witnesses to primes indexing actual maximal ideals of the quotient ring.",
+      "nonvacuity": "At modulus six the representative two has a divisor witness two and a missing divisor witness three.",
+      "quantifiers": "For each representative the two independent existential tests range over the prime divisors of the fixed modulus.",
+      "scope_and_credit": "The graph convention in the introduction and the vertex criterion in Lemma Two point One are credited to the cited treatment by Mehdi-Nezhad.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty set or singleton has no distinct pair to test. Different vertices of the same nonempty type are nonadjacent.",
+      "clause": "independence-pair-test",
+      "conclusion": "A common prime divisor of the modulus and both representatives proves nonadjacency. Requiring this for all distinct pairs expresses independence.",
+      "definitions": "Two principal ideals fail to generate the whole ring exactly when both are contained in a common maximal ideal.",
+      "dependencies": "Lemma Two point One identifies adjacency with disjoint maximal ideal types. Independence therefore requires pairwise intersection.",
+      "hypotheses": "The preceding subset filter ensures that each tested residue is a vertex. The distinctness premise excludes self pairs.",
+      "nonvacuity": "At modulus six the representatives two and four share prime two, while two and three share no prime divisor of six.",
+      "quantifiers": "Each pair of different elements in the same subset must admit a common prime witness. This witness may depend on the pair.",
+      "scope_and_credit": "This pair condition formalizes the cited induced comaximal graph used by Mehdi-Nezhad in Theorem Five point Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Size zero leaves just the empty set, which passes both filters. Sizes above the independence number contribute zero.",
+      "clause": "coefficients-by-size",
+      "conclusion": "The resulting natural number is the coefficient of that size in the ordinary independence generating polynomial.",
+      "definitions": "The fixed-cardinality powerset is taken on the finite residue domain. The vertex and pair conditions select just the independent vertex sets.",
+      "dependencies": "The generating function definition at the start of the Graph Polynomials subsection explicitly includes the empty independent set.",
+      "hypotheses": "The definition relies on the finiteness of the residue class ring. It uses all allowed sizes without a separate degree hypothesis.",
+      "nonvacuity": "A nonempty graph contributes a singleton for each vertex. At modulus six it also contributes the independent pair formed by two and four.",
+      "quantifiers": "For each natural size the filtered powerset cardinal counts all qualifying subsets of that exact size once.",
+      "scope_and_credit": "The coefficient counts apply to the first of Mehdi-Nezhad's three generating functions in Theorem Five point Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty family contributes one. A prime power gives no nonempty proper support, so the Lean filter yields only the empty independent set.",
+      "clause": "type-expansion-and-prime-powers",
+      "conclusion": "Grouping the counted sets by their occupied supports gives one nonempty selection factor per occupied type and one product per intersecting family.",
+      "definitions": "A support records the primes dividing a residue. The type size is the modulus divided by its radical, multiplied by the prime-minus-one factors outside that support.",
+      "dependencies": "The class size in Corollary Five point Four is the same weight by multiplicativity of the totient on distinct primes. Theorem Five point Five counts sets by occupied types.",
+      "hypotheses": "The prime factorization has distinct primes and positive exponents. The at least two distinct primes assumption pertains to the displayed type formula.",
+      "nonvacuity": "At modulus six the two singleton types have sizes two and one. The larger type permits selection of either one vertex or both vertices.",
+      "quantifiers": "The expansion uses every intersecting family of nonempty proper prime supports when the modulus has at least two distinct primes.",
+      "scope_and_credit": "Mehdi-Nezhad established this expansion. The Lean filter denotes its coefficients directly, and the expansion explains their source correspondence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the top degree the next coefficient is zero. At and beyond the next degree the product on the right side of the prose comparison is zero as well.",
+      "clause": "universal-log-concavity",
+      "conclusion": "The product of the outside coefficients is at most the square of the middle coefficient, the same inequality as in the frozen displays.",
+      "definitions": "Log-concavity uses the ordinary coefficients of the independence polynomial. The repeated middle coefficient expresses its square.",
+      "dependencies": "The powerset cardinal is the coefficient definition. Natural index shifting compares three consecutive sizes and avoids subtracting at zero.",
+      "hypotheses": "The comparison uses the size counts for each modulus at least two and extends them automatically by zero above the degree.",
+      "nonvacuity": "For modulus six the inequality centered at degree one compares the square of three against one times one. That case uses actual positive counts.",
+      "quantifiers": "The Lean comparison starts at every natural index. Increasing that index by one gives exactly all positive middle indices in the question.",
+      "scope_and_credit": "Mehdi-Nezhad's Problem Seven point Three names log-concavity explicitly. The Lean statement fixes the positive universal assertion for the independence polynomial.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9e198fcad4cd8a754d8eb0970e3a33a500d74665979a241c23c3d6fec51fd764",
+  "repository": "lean4human/L4H-20261212-033152-E47C-MehdiNezhadComaximalIndependencePolynomialLogConcavity",
+  "reviewer_operation": "site-review-XUnTJR94pa7XW0FdhT3Us0x8EIxbOSimfICCpSIWG_o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem Seven point Three explicitly requests log-concavity for the polynomials in Theorem Five point Five over all residue class moduli. The frozen subquestion selects the independence polynomial, the first of the three named generating functions, and formalizes ordinary coefficient log-concavity for every modulus in the nonzero finite residue class domain. The audit accounts for the modulus, vertices, independent subsets, every coefficient, the relation with the published type expansion and the full adjacent-coefficient inequality. The prime power and zero-coefficient cases are included. Unimodality, zeros and the two domination polynomials remain distinct parts of the source question.",
+  "source_digest": "60642c292d3a3b38cb8d51dccb006c8d5d86bf750b780d648d505f7419afd761",
+  "target_id": "proposition"
+}
